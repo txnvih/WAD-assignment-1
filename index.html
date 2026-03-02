@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KnowYourClgStats</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+:root {
+  --bg-main: #eaf4ff;
+  --bg-card: rgba(255,255,255,0.6);
+  --bg-sidebar: linear-gradient(180deg,#0f172a,#1e3a8a);
+  --text-main: #0f172a;
+  --accent: #2563eb;
+  --accent-soft: #38bdf8;
+  --glass-blur: blur(18px);
+}
+
+.dark {
+  --bg-main: #0b1120;
+  --bg-card: rgba(15,23,42,0.6);
+  --bg-sidebar: linear-gradient(180deg,#020617,#0f172a);
+  --text-main: #e2e8f0;
+  --accent: #38bdf8;
+  --accent-soft: #0ea5e9;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  transition: all 0.4s ease;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card, .navbar, .table {
+  background: var(--bg-card) !important;
+  backdrop-filter: var(--glass-blur);
+  border: none !important;
+  color: var(--text-main);
+  transition: 0.4s;
+}
+
+.sidebar {
+  height: 100vh;
+  background: var(--bg-sidebar);
+  color: white;
+  padding-top: 20px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 20px;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  color: white;
+  padding-left: 28px;
+}
+
+.stat-card {
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.theme-toggle {
+  width: 60px;
+  height: 30px;
+  background: var(--accent-soft);
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.theme-toggle::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: white;
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.dark .theme-toggle::before {
+  transform: translateX(28px);
+}
+
+.table th {
+  color: var(--accent);
+}
+
+h6 {
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<div class="col-md-2 sidebar">
+  <h4 class="text-center text-white mb-4">KnowYourClgStats</h4>
+  <a href="#"><i class="bi bi-grid"></i> Overview</a>
+  <a href="#"><i class="bi bi-people"></i> Students</a>
+  <a href="#"><i class="bi bi-file-earmark-text"></i> Exams</a>
+  <a href="#"><i class="bi bi-bar-chart"></i> Reports</a>
+  <a href="#"><i class="bi bi-gear"></i> Settings</a>
+</div>
+
+<div class="col-md-10 p-4">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 style="font-weight:700;">Admin Control Center</h3>
+    <small style="opacity:0.7;">Real-time academic insights</small>
+  </div>
+
+  <div class="theme-toggle" onclick="toggleTheme()"></div>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3 col-sm-6">
+<div class="card stat-card shadow">
+<h6>Total Students</h6>
+<h2 style="color:var(--accent)">1,250</h2>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card stat-card shadow">
+<h6>Total Faculty</h6>
+<h2 style="color:var(--accent-soft)">85</h2>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card stat-card shadow">
+<h6>Upcoming Exams</h6>
+<h2 style="color:var(--accent)">12</h2>
+</div>
+</div>
+
+<div class="col-md-3 col-sm-6">
+<div class="card stat-card shadow">
+<h6>Active Courses</h6>
+<h2 style="color:var(--accent-soft)">24</h2>
+</div>
+</div>
+
+</div>
+
+<div class="card mt-5 p-4 shadow rounded-4">
+<h5 class="mb-3">Recent Academic Updates</h5>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead>
+<tr>
+<th>Exam</th>
+<th>Department</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mid Term</td>
+<td>Computer Science</td>
+<td>15 March 2026</td>
+<td><span class="badge bg-primary">Scheduled</span></td>
+</tr>
+<tr>
+<td>Final Exam</td>
+<td>Mechanical</td>
+<td>28 March 2026</td>
+<td><span class="badge bg-info">Pending</span></td>
+</tr>
+<tr>
+<td>Practical</td>
+<td>Electronics</td>
+<td>10 April 2026</td>
+<td><span class="badge bg-secondary">Delayed</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Registration</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background-color: #f4f8ff;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+<div class="row justify-content-center">
+<div class="col-md-5">
+
+<div class="card shadow p-4">
+<h3 class="text-center text-primary mb-3">User Registration</h3>
+
+<div id="message"></div>
+
+<form id="regForm">
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="email" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" id="password" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+        Register Securely
+    </button>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+document.getElementById("regForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let messageBox = document.getElementById("message");
+
+    // 🔎 Check if email already exists
+    let emailExists = users.some(user => user.email === email);
+
+    if(emailExists){
+        messageBox.innerHTML = `
+            <div class="alert alert-danger">
+                This email is already registered.
+            </div>
+        `;
+        return; // Stop execution
+    }
+
+    let user = {
+        name: name,
+        email: email
+        // Password not stored (confidential)
+    };
+
+    // Push into array
+    users.push(user);
+
+    // Save into localStorage
+    localStorage.setItem("users", JSON.stringify(users));
+
+    // AJAX POST
+    let xhr = new XMLHttpRequest();
+    xhr.open("POST", "https://jsonplaceholder.typicode.com/posts", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onreadystatechange = function(){
+        if(xhr.readyState === 4 && xhr.status === 201){
+            messageBox.innerHTML = `
+                <div class="alert alert-success">
+                    Registration Successful!
+                </div>
+            `;
+            document.getElementById("regForm").reset();
+            setTimeout(() => {
+                window.location.href = "list.html";
+            }, 1000);
+        }
+    };
+
+    xhr.send(JSON.stringify(user));
+});
+</script>
+
+</body>
+</html>
